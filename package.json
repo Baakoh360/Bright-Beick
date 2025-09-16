@@ -1,0 +1,22 @@
+{
+  "name": "bright-benick-academy",
+  "version": "1.0.0",
+  "description": "Bright Benick Academy Website",
+  "scripts": {
+    "start": "node serve-frontend.js",
+    "dev": "node serve-frontend.js",
+    "backend": "cd backend && npm run dev",
+    "setup": "cd backend && npm run setup"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "keywords": [
+    "school",
+    "academy",
+    "education",
+    "website"
+  ],
+  "author": "Bright Benick Academy",
+  "license": "MIT"
+}

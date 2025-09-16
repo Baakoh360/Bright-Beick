@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bright Benick Academy</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+
+        .logo {
+            text-align: center;
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .logo h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-bottom: 5px;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: #ffd700;
+        }
+
+        .nav-menu i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+
+        .main-content.expanded {
+            margin-left: 0;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .toggle-sidebar {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #666;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-sidebar:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-info:hover {
+            background: #e9ecef;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card.gallery {
+            border-left-color: #28a745;
+        }
+
+        .stat-card.announcements {
+            border-left-color: #ffc107;
+        }
+
+        .stat-card.users {
+            border-left-color: #dc3545;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-icon.gallery {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+
+        .stat-icon.announcements {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+        }
+
+        .stat-icon.users {
+            background: linear-gradient(135deg, #dc3545, #e83e8c);
+        }
+
+        .stat-icon.overview {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .recent-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .recent-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .recent-header {
+            padding: 20px 25px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .recent-header h3 {
+            color: #333;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .recent-header a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .recent-header a:hover {
+            text-decoration: underline;
+        }
+
+        .recent-list {
+            padding: 0;
+        }
+
+        .recent-item {
+            padding: 15px 25px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: background 0.3s ease;
+        }
+
+        .recent-item:hover {
+            background: #f8f9fa;
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .recent-item-icon.gallery {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+
+        .recent-item-icon.announcement {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+        }
+
+        .recent-item-content {
+            flex: 1;
+        }
+
+        .recent-item-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+            font-size: 0.9rem;
+        }
+
+        .recent-item-meta {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .quick-actions {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+        }
+
+        .quick-actions h3 {
+            color: #333;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #333;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .action-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .action-btn i {
+            font-size: 1.1rem;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c33;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .recent-section {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <h2>Bright<span style="color: #ffd700;">Benick</span></h2>
+            <p style="font-size: 0.8rem; opacity: 0.8;">Admin Portal</p>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+            <li><a href="announcements.html"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+            <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <div class="header">
+            <div>
+                <button class="toggle-sidebar" id="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="header-actions">
+                <div class="user-info" id="user-info">
+                    <div class="user-avatar" id="user-avatar">A</div>
+                    <span id="user-name">Admin User</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="error-container"></div>
+            
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card overview">
+                    <div class="stat-header">
+                        <div class="stat-icon overview">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stat-number" id="total-gallery">-</div>
+                    <div class="stat-label">Total Gallery Items</div>
+                </div>
+                
+                <div class="stat-card gallery">
+                    <div class="stat-header">
+                        <div class="stat-icon gallery">
+                            <i class="fas fa-images"></i>
+                        </div>
+                    </div>
+                    <div class="stat-number" id="active-gallery">-</div>
+                    <div class="stat-label">Active Gallery Items</div>
+                </div>
+                
+                <div class="stat-card announcements">
+                    <div class="stat-header">
+                        <div class="stat-icon announcements">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                    </div>
+                    <div class="stat-number" id="total-announcements">-</div>
+                    <div class="stat-label">Total Announcements</div>
+                </div>
+                
+                <div class="stat-card users">
+                    <div class="stat-header">
+                        <div class="stat-icon users">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-number" id="total-admins">-</div>
+                    <div class="stat-label">Admin Users</div>
+                </div>
+            </div>
+
+            <div class="recent-section">
+                <div class="recent-card">
+                    <div class="recent-header">
+                        <h3>Recent Gallery Items</h3>
+                        <a href="gallery.html">View All</a>
+                    </div>
+                    <div class="recent-list" id="recent-gallery">
+                        <div class="recent-item">
+                            <div class="recent-item-icon gallery">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                            <div class="recent-item-content">
+                                <div class="recent-item-title">Loading...</div>
+                                <div class="recent-item-meta">Please wait</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-card">
+                    <div class="recent-header">
+                        <h3>Recent Announcements</h3>
+                        <a href="announcements.html">View All</a>
+                    </div>
+                    <div class="recent-list" id="recent-announcements">
+                        <div class="recent-item">
+                            <div class="recent-item-icon announcement">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                            <div class="recent-item-content">
+                                <div class="recent-item-title">Loading...</div>
+                                <div class="recent-item-meta">Please wait</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="actions-grid">
+                    <a href="gallery.html?action=add" class="action-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Gallery Item
+                    </a>
+                    <a href="announcements.html?action=add" class="action-btn">
+                        <i class="fas fa-plus"></i>
+                        Create Announcement
+                    </a>
+                    <a href="gallery.html" class="action-btn">
+                        <i class="fas fa-images"></i>
+                        Manage Gallery
+                    </a>
+                    <a href="announcements.html" class="action-btn">
+                        <i class="fas fa-bullhorn"></i>
+                        Manage Announcements
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let adminToken = localStorage.getItem('adminToken');
+        let adminInfo = JSON.parse(localStorage.getItem('adminInfo') || '{}');
+
+        // No authentication required - direct access
+        if (!adminToken) {
+            adminToken = 'direct-access-token';
+            adminInfo = {
+                name: 'Admin User',
+                email: 'admin@brightbenickacademy.com',
+                role: 'super_admin'
+            };
+        }
+
+        // Update user info
+        document.getElementById('user-name').textContent = adminInfo.name || 'Admin User';
+        document.getElementById('user-avatar').textContent = (adminInfo.name || 'A').charAt(0).toUpperCase();
+
+        // Sidebar toggle
+        document.getElementById('toggle-sidebar').addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('adminInfo');
+            window.location.href = 'login.html';
+        });
+
+        // Show error message
+        function showError(message) {
+            const errorContainer = document.getElementById('error-container');
+            errorContainer.innerHTML = `
+                <div class="error-message">
+                    ${message}
+                </div>
+            `;
+        }
+
+        // Clear error message
+        function clearError() {
+            document.getElementById('error-container').innerHTML = '';
+        }
+
+        // Fetch dashboard data (mock data for direct access)
+        async function fetchDashboardData() {
+            try {
+                // Mock dashboard data for direct access
+                const mockData = {
+                    statistics: {
+                        gallery: {
+                            total: 25,
+                            active: 23,
+                            inactive: 2
+                        },
+                        announcements: {
+                            total: 8,
+                            active: 7,
+                            inactive: 1
+                        },
+                        admins: {
+                            total: 3
+                        }
+                    },
+                    recent: {
+                        gallery: [
+                            {
+                                title: "School Graduation Ceremony",
+                                formattedDate: "2 days ago",
+                                uploadedBy: { name: "Admin User" }
+                            },
+                            {
+                                title: "Sports Day Activities",
+                                formattedDate: "1 week ago",
+                                uploadedBy: { name: "Admin User" }
+                            },
+                            {
+                                title: "Science Fair Exhibition",
+                                formattedDate: "2 weeks ago",
+                                uploadedBy: { name: "Admin User" }
+                            }
+                        ],
+                        announcements: [
+                            {
+                                title: "Parent-Teacher Meeting Schedule",
+                                formattedDate: "1 day ago",
+                                createdBy: { name: "Admin User" }
+                            },
+                            {
+                                title: "Holiday Notice",
+                                formattedDate: "3 days ago",
+                                createdBy: { name: "Admin User" }
+                            }
+                        ]
+                    }
+                };
+                
+                updateDashboard(mockData);
+            } catch (error) {
+                console.error('Dashboard fetch error:', error);
+                showError('Failed to load dashboard data');
+            }
+        }
+
+        // Update dashboard with data
+        function updateDashboard(data) {
+            // Update statistics
+            document.getElementById('total-gallery').textContent = data.statistics.gallery.total;
+            document.getElementById('active-gallery').textContent = data.statistics.gallery.active;
+            document.getElementById('total-announcements').textContent = data.statistics.announcements.total;
+            document.getElementById('total-admins').textContent = data.statistics.admins.total;
+
+            // Update recent gallery items
+            const recentGallery = document.getElementById('recent-gallery');
+            if (data.recent.gallery.length > 0) {
+                recentGallery.innerHTML = data.recent.gallery.map(item => `
+                    <div class="recent-item">
+                        <div class="recent-item-icon gallery">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="recent-item-content">
+                            <div class="recent-item-title">${item.title}</div>
+                            <div class="recent-item-meta">${item.formattedDate} • ${item.uploadedBy.name}</div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                recentGallery.innerHTML = `
+                    <div class="recent-item">
+                        <div class="recent-item-icon gallery">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="recent-item-content">
+                            <div class="recent-item-title">No gallery items yet</div>
+                            <div class="recent-item-meta">Create your first gallery item</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Update recent announcements
+            const recentAnnouncements = document.getElementById('recent-announcements');
+            if (data.recent.announcements.length > 0) {
+                recentAnnouncements.innerHTML = data.recent.announcements.map(item => `
+                    <div class="recent-item">
+                        <div class="recent-item-icon announcement">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="recent-item-content">
+                            <div class="recent-item-title">${item.title}</div>
+                            <div class="recent-item-meta">${item.formattedDate} • ${item.createdBy.name}</div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                recentAnnouncements.innerHTML = `
+                    <div class="recent-item">
+                        <div class="recent-item-icon announcement">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="recent-item-content">
+                            <div class="recent-item-title">No announcements yet</div>
+                            <div class="recent-item-meta">Create your first announcement</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchDashboardData();
+        });
+    </script>
+</body>
+</html>

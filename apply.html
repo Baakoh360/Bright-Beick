@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply to Excellence Academy</title>
+    <style>
+        /* Reset and base styles */
+        
+         :root {
+            --primary-color: #007BFF;
+            --primary-dark: #0056b3;
+            --accent-color: #FFD700;
+            --light-bg: #e0f7ff;
+            --text-color: #333;
+            --background-light: #f8f9fa;
+            --spacing-unit: 1rem;
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-light: 0 4px 20px rgba(0, 123, 255, 0.08);
+            --shadow-medium: 0 8px 32px rgba(0, 123, 255, 0.12);
+            --shadow-heavy: 0 16px 48px rgba(0, 123, 255, 0.16);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: var(--accent-color);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background: linear-gradient(135deg, var(--light-bg) 0%, rgba(224, 247, 255, 0.3) 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* Animated background particles */
+        
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* DESKTOP NAVIGATION STYLES */
+        
+        .desktop-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 123, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 1.2rem 2rem;
+            z-index: 1000;
+            box-shadow: var(--shadow-medium);
+            animation: navSlideDown 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes navSlideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .desktop-nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        .desktop-nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .desktop-nav a {
+            color: white;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            position: relative;
+            text-decoration: none;
+            overflow: hidden;
+        }
+        
+        .desktop-nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .desktop-nav a:hover::before {
+            left: 100%;
+        }
+        
+        .desktop-nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .desktop-nav .primary-cta {
+            background: linear-gradient(135deg, var(--accent-color), #ffea00);
+            color: var(--primary-dark);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .desktop-nav .primary-cta:hover {
+            background: linear-gradient(135deg, #ffea00, var(--accent-color));
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+        /* MOBILE NAVIGATION STYLES */
+        
+        .nav-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background: rgba(0, 123, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: var(--shadow-medium);
+            cursor: pointer;
+            z-index: 1000;
+            border: none;
+            padding: 10px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .nav-toggle:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-heavy);
+            background: var(--primary-color);
+        }
+        
+        .nav-toggle span {
+            display: block;
+            width: 26px;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-radius: 2px;
+        }
+        
+        .nav-toggle.active {
+            transform: rotate(180deg) scale(1.1);
+        }
+        
+        .nav-toggle.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        .nav-toggle.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+        
+        .nav-menu {
+            position: fixed;
+            top: -100%;
+            right: 20px;
+            width: min(340px, 92vw);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 80px 24px 24px;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            border-radius: 24px;
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .nav-menu.active {
+            top: 20px;
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) rotateX(0);
+        }
+        
+        .nav-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 16px;
+        }
+        
+        .nav-menu li {
+            transform: translateX(-40px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .nav-menu.active li {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .nav-menu li:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+        
+        .nav-menu li:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+        
+        .nav-menu li:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+        
+        .nav-menu li:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+        
+        .nav-menu a {
+            display: block;
+            padding: 18px 24px;
+            color: var(--text-color);
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: linear-gradient(135deg, rgba(0, 123, 255, 0.05), rgba(0, 123, 255, 0.02));
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+        
+        .nav-menu a:hover::before {
+            left: 0;
+        }
+        
+        .nav-menu a:hover {
+            color: white;
+            transform: translateX(8px) scale(1.02);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .nav-menu .primary-cta {
+            background: linear-gradient(135deg, var(--accent-color), #ffea00);
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-top: 2rem;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .nav-menu .primary-cta:hover {
+            background: linear-gradient(135deg, #ffea00, var(--accent-color));
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 123, 255, 0.1), rgba(0, 0, 0, 0.5));
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 998;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* Back button styles */
+        
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-medium);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: var(--shadow-heavy);
+            background: rgba(0, 123, 255, 0.1);
+        }
+        
+        .back-button svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.3s ease;
+        }
+        
+        .back-button:hover svg {
+            transform: translateX(-4px);
+        }
+        /* Header styles */
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: calc(var(--spacing-unit) * 4) calc(var(--spacing-unit) * 2);
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: calc(var(--spacing-unit) * 3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            animation: headerGlow 8s ease-in-out infinite;
+        }
+        
+        @keyframes headerGlow {
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+            }
+        }
+        
+        header h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
+        /* Form section styles */
+        
+        .apply-section {
+            max-width: min(92%, 700px);
+            margin: calc(var(--spacing-unit) * -5) auto var(--spacing-unit);
+            padding: calc(var(--spacing-unit) * 3);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .apply-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--primary-color));
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        h2 {
+            color: var(--text-color);
+            margin-bottom: calc(var(--spacing-unit) * 1.5);
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        p {
+            margin-bottom: calc(var(--spacing-unit) * 2.5);
+            color: #666;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            position: relative;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+            font-weight: 600;
+            color: var(--text-color);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        
+        .input-container {
+            position: relative;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 1.25);
+            border: 2px solid rgba(0, 123, 255, 0.1);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-2px);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        /* Multi-input container for siblings */
+        
+        .multi-input {
+            display: grid;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        
+        .multi-input input {
+            margin-bottom: 0;
+        }
+        /* Emergency contact inputs */
+        
+        .emergency-inputs {
+            display: grid;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            padding: calc(var(--spacing-unit) * 1.25) calc(var(--spacing-unit) * 2);
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: calc(var(--spacing-unit) * 3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        button[type="submit"]:hover::before {
+            left: 100%;
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        button[type="submit"]:active {
+            transform: translateY(-1px);
+        }
+        /* Progress bar */
+        
+        .progress-container {
+            position: relative;
+            margin-bottom: calc(var(--spacing-unit) * 3);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, rgba(0, 123, 255, 0.1), rgba(255, 215, 0, 0.1));
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 6px;
+            position: relative;
+        }
+        
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progressShimmer 2s infinite;
+        }
+        
+        @keyframes progressShimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        /* Custom select styling */
+        
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23007BFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2em;
+            padding-right: 3rem;
+        }
+        /* Success message */
+        
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-heavy);
+            text-align: center;
+            z-index: 10000;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            opacity: 0;
+        }
+        
+        .success-message.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+        
+        .success-message h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        /* Mobile optimizations */
+        
+        @media (max-width: 480px) {
+            .apply-section {
+                margin: 0 calc(var(--spacing-unit) * 0.75);
+                padding: calc(var(--spacing-unit) * 2);
+                margin-top: calc(var(--spacing-unit) * -4);
+            }
+            input,
+            select,
+            textarea {
+                font-size: 16px;
+            }
+            .back-button,
+            .nav-toggle {
+                top: 15px;
+            }
+            .back-button {
+                left: 15px;
+            }
+            .nav-toggle {
+                right: 15px;
+            }
+        }
+        /* Animation for form fields */
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-group {
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        
+        .form-group:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        
+        .form-group:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+        
+        .form-group:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+        
+        .form-group:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+        
+        .form-group:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+        
+        .form-group:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+        
+        .form-group:nth-child(7) {
+            animation-delay: 0.4s;
+        }
+        
+        .form-group:nth-child(8) {
+            animation-delay: 0.45s;
+        }
+        
+        .form-group:nth-child(9) {
+            animation-delay: 0.5s;
+        }
+        
+        .form-group:nth-child(10) {
+            animation-delay: 0.55s;
+        }
+        /* Responsive navigation */
+        
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: block;
+            }
+            .nav-toggle {
+                display: none;
+            }
+            .back-button {
+                display: none;
+            }
+            header {
+                margin-top: 90px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            .nav-toggle {
+                display: flex;
+            }
+            .back-button {
+                display: flex;
+            }
+            header {
+                margin-top: 0;
+            }
+        }
+        /* Loading animation */
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+        <div class="desktop-nav-container">
+            <a href="index.html" class="logo">Bright<span>Benick</span></a>
+            <div class="desktop-nav-links">
+                <a href="index.html">Home</a>
+                <a href="learn-more.html">About</a>
+                <a href="Gallery.html">Gallery</a>
+                <a href="apply.html" class="primary-cta">Apply Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <a href="index.html" class="back-button">
+        <svg viewBox="0 0 24 24">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+    </a>
+
+    <button class="nav-toggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learn-more.html">About</a></li>
+            <li><a href="Gallery.html">Gallery</a></li>
+            <li><a href="apply.html" class="primary-cta">Apply Now</a></li>
+        </ul>
+    </nav>
+
+    <div class="nav-overlay"></div>
+
+    <header>
+        <h1>Apply to Bright Benick Academy</h1>
+    </header>
+
+    <main>
+        <section class="apply-section">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="progress-text" id="progress-text">0% Complete</div>
+            </div>
+
+            <h2>Application Form</h2>
+            <p>Please fill out the form below to apply for admission to Bright Benick Academy. All required fields are marked with an asterisk (*).</p>
+
+            <form id="application-form" action="https://formspree.io/f/xqazdgyv" method="POST">
+                <!-- Child's Information -->
+                <div class="form-group">
+                    <label for="child-name">Child's Name *</label>
+                    <div class="input-container">
+                        <input type="text" id="child-name" name="child_name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age *</label>
+                    <div class="input-container">
+                        <input type="number" id="age" name="age" required min="1" max="18">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="birthday">Birthday *</label>
+                    <div class="input-container">
+                        <input type="date" id="birthday" name="birthday" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sex">Sex *</label>
+                    <div class="input-container">
+                        <select id="sex" name="sex" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="year-applying">Academic Year Applying For *</label>
+                    <div class="input-container">
+                        <input type="text" id="year-applying" name="year_applying" required placeholder="e.g., 2024-2025">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nickname">Nickname</label>
+                    <div class="input-container">
+                        <input type="text" id="nickname" name="nickname" placeholder="Optional">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Home Address *</label>
+                    <div class="input-container">
+                        <input type="text" id="address" name="address" required placeholder="Full address including city and postal code">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <div class="input-container">
+                        <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <div class="input-container">
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <!-- Parents' Information -->
+                <div class="form-group">
+                    <label for="mother-name">Mother's Full Name *</label>
+                    <div class="input-container">
+                        <input type="text" id="mother-name" name="mother_name" required placeholder="First and Last Name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="father-name">Father's Full Name *</label>
+                    <div class="input-container">
+                        <input type="text" id="father-name" name="father_name" required placeholder="First and Last Name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mother-occupation">Mother's Occupation</label>
+                    <div class="input-container">
+                        <input type="text" id="mother-occupation" name="mother_occupation" placeholder="Job title and company">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mother-work-phone">Mother's Work Phone Number</label>
+                    <div class="input-container">
+                        <input type="tel" id="mother-work-phone" name="mother_work_phone" placeholder="(555) 123-4567">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="father-occupation">Father's Occupation</label>
+                    <div class="input-container">
+                        <input type="text" id="father-occupation" name="father_occupation" placeholder="Job title and company">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="father-work-phone">Father's Work Phone Number</label>
+                    <div class="input-container">
+                        <input type="tel" id="father-work-phone" name="father_work_phone" placeholder="(555) 123-4567">
+                    </div>
+                </div>
+
+                <!-- Siblings Information -->
+                <div class="form-group">
+                    <label>Other Children in Family (Name and Ages)</label>
+                    <div class="multi-input">
+                        <input type="text" name="sibling_1" placeholder="1. Name and Age (e.g., John - 8 years old)">
+                        <input type="text" name="sibling_2" placeholder="2. Name and Age">
+                        <input type="text" name="sibling_3" placeholder="3. Name and Age">
+                    </div>
+                </div>
+
+                <!-- Health Information -->
+                <div class="form-group">
+                    <label for="health-conditions">Health Conditions</label>
+                    <div class="input-container">
+                        <textarea id="health-conditions" name="health_conditions" rows="3" placeholder="Please describe any health conditions, allergies, medications, or special needs we should be aware of. Write 'None' if not applicable."></textarea>
+                    </div>
+                </div>
+
+                <!-- Emergency Contact -->
+                <div class="form-group">
+                    <label>Emergency Contact (Other than parents) *</label>
+                    <div class="emergency-inputs">
+                        <input type="text" id="emergency-contact-name" name="emergency_contact_name" placeholder="Full Name" required>
+                        <input type="text" id="emergency-contact-address" name="emergency_contact_address" placeholder="Address" required>
+                        <input type="tel" id="emergency-contact-phone" name="emergency_contact_phone" placeholder="Phone Number" required>
+                        <input type="text" id="emergency-contact-relationship" name="emergency_contact_relationship" placeholder="Relationship to child (e.g., Grandmother, Uncle)" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn">
+                    <span id="submit-text">Submit Application</span>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Success Message -->
+    <div class="success-message" id="success-message">
+        <h3>🎉 Application Submitted Successfully!</h3>
+        <p>Thank you for applying to Bright Benick Academy. We'll review your application and contact you within 3-5 business days.</p>
+    </div>
+
+    <script>
+        // Create animated background particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = window.innerWidth < 768 ? 15 : 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Progress bar functionality
+        const form = document.getElementById('application-form');
+        const progress = document.getElementById('progress');
+        const progressText = document.getElementById('progress-text');
+        const requiredFields = form.querySelectorAll('[required]');
+        const totalFields = requiredFields.length;
+
+        function updateProgress() {
+            let filledFields = 0;
+            requiredFields.forEach(field => {
+                if (field.value.trim() !== '') filledFields++;
+            });
+
+            const progressPercentage = Math.round((filledFields / totalFields) * 100);
+            progress.style.width = `${progressPercentage}%`;
+            progressText.textContent = `${progressPercentage}% Complete`;
+
+            // Add visual feedback
+            if (progressPercentage === 100) {
+                progressText.style.color = '#28a745';
+                progressText.textContent = '✓ Ready to Submit!';
+            } else {
+                progressText.style.color = 'var(--primary-color)';
+            }
+        }
+
+        // Enhanced form validation
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+            let errorMessage = '';
+
+            // Basic required field validation
+            if (field.hasAttribute('required') && !value) {
+                isValid = false;
+                errorMessage = 'This field is required';
+            }
+
+            // Email validation
+            if (field.type === 'email' && value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(value)) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid email address';
+                }
+            }
+
+            // Phone validation
+            if (field.type === 'tel' && value) {
+                const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+                const cleanPhone = value.replace(/[\s\-\(\)]/g, '');
+                if (cleanPhone.length < 10) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid phone number';
+                }
+            }
+
+            // Age validation
+            if (field.type === 'number' && field.name === 'age' && value) {
+                const age = parseInt(value);
+                if (age < 1 || age > 18) {
+                    isValid = false;
+                    errorMessage = 'Age must be between 1 and 18';
+                }
+            }
+
+            // Visual feedback
+            if (isValid) {
+                field.style.borderColor = 'rgba(0, 123, 255, 0.1)';
+                removeErrorMessage(field);
+            } else {
+                field.style.borderColor = '#ff4444';
+                showErrorMessage(field, errorMessage);
+            }
+
+            return isValid;
+        }
+
+        function showErrorMessage(field, message) {
+            removeErrorMessage(field);
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.textContent = message;
+            errorDiv.style.cssText = `
+                color: #ff4444;
+                font-size: 0.85rem;
+                margin-top: 0.25rem;
+                animation: slideUp 0.3s ease;
+            `;
+            field.parentNode.appendChild(errorDiv);
+        }
+
+        function removeErrorMessage(field) {
+            const existingError = field.parentNode.querySelector('.error-message');
+            if (existingError) {
+                existingError.remove();
+            }
+        }
+
+        // Add input event listeners to all form fields
+        form.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('input', () => {
+                updateProgress();
+                if (field.value.trim()) {
+                    validateField(field);
+                }
+            });
+
+            field.addEventListener('blur', () => {
+                validateField(field);
+            });
+
+            // Add focus effects
+            field.addEventListener('focus', () => {
+                field.parentNode.style.transform = 'translateY(-2px)';
+            });
+
+            field.addEventListener('blur', () => {
+                field.parentNode.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Enhanced form submission
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-text');
+
+            // Validate all fields
+            let isFormValid = true;
+            form.querySelectorAll('input, select, textarea').forEach(field => {
+                if (!validateField(field)) {
+                    isFormValid = false;
+                }
+            });
+
+            if (!isFormValid) {
+                // Scroll to first error
+                const firstError = form.querySelector('input[style*="border-color: rgb(255, 68, 68)"]');
+                if (firstError) {
+                    firstError.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                    firstError.focus();
+                }
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.innerHTML = 'Submitting <div class="loading"></div>';
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    // Show success message
+                    document.getElementById('success-message').classList.add('show');
+
+                    // Redirect after delay
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 3000);
+                } else {
+                    throw new Error('Network response was not ok');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert("There was a problem submitting your application. Please check your internet connection and try again.");
+
+                // Reset button
+                submitBtn.disabled = false;
+                submitText.textContent = 'Submit Application';
+            }
+        });
+
+        // Navigation toggle functionality
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const navOverlay = document.querySelector('.nav-overlay');
+
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        navOverlay.addEventListener('click', () => {
+            navToggle.classList.remove('active');
+            navMenu.classList.remove('active');
+            navOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                navToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                navOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Initialize particles and progress
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            updateProgress();
+        });
+
+        // Auto-format phone numbers
+        document.querySelectorAll('input[type="tel"]').forEach(input => {
+            input.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                let formattedValue = '';
+
+                if (value.length > 0) {
+                    if (value.length <= 3) {
+                        formattedValue = `(${value}`;
+                    } else if (value.length <= 6) {
+                        formattedValue = `(${value.slice(0, 3)}) ${value.slice(3)}`;
+                    } else {
+                        formattedValue = `(${value.slice(0, 3)}) ${value.slice(3, 6)}-${value.slice(6, 10)}`;
+                    }
+                }
+
+                e.target.value = formattedValue;
+            });
+        });
+    </script>
+</body>
+
+</html>

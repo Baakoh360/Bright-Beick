@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Utilities - Bright Benick Academy</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        .utils-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .util-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #667eea;
+        }
+
+        .util-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .util-card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .data-stats {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .data-stats h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Admin Utilities</h1>
+            <p>Manage your admin panel data and settings</p>
+        </div>
+
+        <div id="alert-container"></div>
+
+        <div class="data-stats">
+            <h3>Current Data Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="gallery-count">0</div>
+                    <div class="stat-label">Gallery Items</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="announcements-count">0</div>
+                    <div class="stat-label">Announcements</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="active-gallery">0</div>
+                    <div class="stat-label">Active Gallery</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="active-announcements">0</div>
+                    <div class="stat-label">Active Announcements</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="utils-grid">
+            <div class="util-card">
+                <h3><i class="fas fa-database"></i> Data Management</h3>
+                <p>Clear all admin data and start fresh. This will remove all gallery items and announcements.</p>
+                <button class="btn btn-danger" onclick="clearAllData()">
+                    <i class="fas fa-trash"></i> Clear All Data
+                </button>
+            </div>
+
+            <div class="util-card">
+                <h3><i class="fas fa-sync"></i> Database Sync</h3>
+                <p>Sync your local data with your MongoDB database. (Ready for implementation)</p>
+                <button class="btn btn-primary" onclick="syncWithDatabase()">
+                    <i class="fas fa-sync"></i> Sync with Database
+                </button>
+            </div>
+
+            <div class="util-card">
+                <h3><i class="fas fa-cloud"></i> Cloudinary Integration</h3>
+                <p>Upload images to your Cloudinary account. (Ready for implementation)</p>
+                <button class="btn btn-primary" onclick="testCloudinary()">
+                    <i class="fas fa-cloud"></i> Test Cloudinary
+                </button>
+            </div>
+
+            <div class="util-card">
+                <h3><i class="fas fa-chart-bar"></i> Export Data</h3>
+                <p>Export your current data as JSON for backup or migration purposes.</p>
+                <button class="btn btn-secondary" onclick="exportData()">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+            </div>
+        </div>
+
+        <div class="back-link">
+            <a href="dashboard-direct.html">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <script src="../js/admin-data.js"></script>
+    <script>
+        // Load current statistics
+        function loadStats() {
+            const stats = window.adminDataManager.getStatistics();
+            
+            document.getElementById('gallery-count').textContent = stats.gallery.total;
+            document.getElementById('announcements-count').textContent = stats.announcements.total;
+            document.getElementById('active-gallery').textContent = stats.gallery.active;
+            document.getElementById('active-announcements').textContent = stats.announcements.active;
+        }
+
+        // Show alert message
+        function showAlert(message, type = 'success') {
+            const alertContainer = document.getElementById('alert-container');
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}">
+                    ${message}
+                </div>
+            `;
+            alertContainer.style.display = 'block';
+            
+            setTimeout(() => {
+                alertContainer.style.display = 'none';
+            }, 5000);
+        }
+
+        // Clear all data
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+                window.adminDataManager.clearAllData();
+                loadStats();
+                showAlert('All data has been cleared successfully!', 'success');
+            }
+        }
+
+        // Sync with database
+        async function syncWithDatabase() {
+            try {
+                await window.adminDataManager.syncWithDatabase();
+                showAlert('Database sync method called. Ready for implementation with your MongoDB.', 'success');
+            } catch (error) {
+                showAlert('Error syncing with database: ' + error.message, 'danger');
+            }
+        }
+
+        // Test Cloudinary
+        async function testCloudinary() {
+            try {
+                const result = await window.adminDataManager.uploadToCloudinary(null);
+                showAlert('Cloudinary test method called. Ready for implementation with your Cloudinary account.', 'success');
+            } catch (error) {
+                showAlert('Error testing Cloudinary: ' + error.message, 'danger');
+            }
+        }
+
+        // Export data
+        function exportData() {
+            const galleryData = window.adminDataManager.getGalleryItems();
+            const announcementsData = window.adminDataManager.getAnnouncements();
+            
+            const exportData = {
+                gallery: galleryData,
+                announcements: announcementsData,
+                exportedAt: new Date().toISOString(),
+                version: '1.0'
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `brightbenick-admin-data-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            showAlert('Data exported successfully!', 'success');
+        }
+
+        // Load stats on page load
+        document.addEventListener('DOMContentLoaded', loadStats);
+    </script>
+</body>
+</html>
